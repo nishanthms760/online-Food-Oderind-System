@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Online Food Ordering</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fa-solid fa-utensils"></i> FoodExpress
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#order">Order Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Fresh & Delicious Food</h1>
+            <p>Order your favorite meals online and get them delivered to your doorstep.</p>
+            <a href="#menu" class="hero-btn">View Menu</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Main Ordering Section -->
+        <div id="menu" class="ordering-container">
+            <!-- Food Menu Column -->
+            <section class="menu-section">
+                <div class="menu-header">
+                    <h2 class="section-heading">Our Food Menu</h2>
+                    
+                    <!-- Category Filters (Advanced Feature) -->
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="meals">Main Course</button>
+                        <button class="filter-btn" data-filter="snacks">Snacks</button>
+                        <button class="filter-btn" data-filter="drinks">Beverages</button>
+                    </div>
+                </div>
+
+                <div class="menu-grid" id="menuGrid">
+                    
+                    <!-- Burger Card -->
+                    <div class="menu-card" data-item="burger" data-price="120" data-category="meals">
+                        <div class="image-wrapper">
+                            <img src="assets/burger.jpg" alt="Burger" class="item-img" onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80'">
+                            <span class="category-tag">Main Course</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Burger</h3>
+                            <p class="item-price">₹120</p>
+                            <div class="card-controls">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chk-burger" class="item-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="chk-text">Select</span>
+                                </label>
+                                <div class="qty-wrapper">
+                                    <button type="button" class="qty-btn minus" disabled>&minus;</button>
+                                    <input type="number" id="qty-burger" class="qty-input" value="1" min="1" max="100" readonly disabled>
+                                    <button type="button" class="qty-btn plus" disabled>&plus;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pizza Card -->
+                    <div class="menu-card" data-item="pizza" data-price="250" data-category="meals">
+                        <div class="image-wrapper">
+                            <img src="assets/pizza.jpg" alt="Pizza" class="item-img" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80'">
+                            <span class="category-tag">Main Course</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Pizza</h3>
+                            <p class="item-price">₹250</p>
+                            <div class="card-controls">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chk-pizza" class="item-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="chk-text">Select</span>
+                                </label>
+                                <div class="qty-wrapper">
+                                    <button type="button" class="qty-btn minus" disabled>&minus;</button>
+                                    <input type="number" id="qty-pizza" class="qty-input" value="1" min="1" max="100" readonly disabled>
+                                    <button type="button" class="qty-btn plus" disabled>&plus;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sandwich Card -->
+                    <div class="menu-card" data-item="sandwich" data-price="90" data-category="snacks">
+                        <div class="image-wrapper">
+                            <img src="assets/sandwich.jpg" alt="Sandwich" class="item-img" onerror="this.src='https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80'">
+                            <span class="category-tag">Snack</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Sandwich</h3>
+                            <p class="item-price">₹90</p>
+                            <div class="card-controls">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chk-sandwich" class="item-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="chk-text">Select</span>
+                                </label>
+                                <div class="qty-wrapper">
+                                    <button type="button" class="qty-btn minus" disabled>&minus;</button>
+                                    <input type="number" id="qty-sandwich" class="qty-input" value="1" min="1" max="100" readonly disabled>
+                                    <button type="button" class="qty-btn plus" disabled>&plus;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fries Card -->
+                    <div class="menu-card" data-item="fries" data-price="80" data-category="snacks">
+                        <div class="image-wrapper">
+                            <img src="assets/fries.jpg" alt="Fries" class="item-img" onerror="this.src='https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80'">
+                            <span class="category-tag">Snack</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Fries</h3>
+                            <p class="item-price">₹80</p>
+                            <div class="card-controls">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chk-fries" class="item-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="chk-text">Select</span>
+                                </label>
+                                <div class="qty-wrapper">
+                                    <button type="button" class="qty-btn minus" disabled>&minus;</button>
+                                    <input type="number" id="qty-fries" class="qty-input" value="1" min="1" max="100" readonly disabled>
+                                    <button type="button" class="qty-btn plus" disabled>&plus;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Juice Card -->
+                    <div class="menu-card" data-item="juice" data-price="60" data-category="drinks">
+                        <div class="image-wrapper">
+                            <img src="assets/juice.jpg" alt="Juice" class="item-img" onerror="this.src='https://images.unsplash.com/photo-1536882240095-0379873feb4e?auto=format&fit=crop&w=300&q=80'">
+                            <span class="category-tag">Beverage</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Juice</h3>
+                            <p class="item-price">₹60</p>
+                            <div class="card-controls">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="chk-juice" class="item-checkbox">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="chk-text">Select</span>
+                                </label>
+                                <div class="qty-wrapper">
+                                    <button type="button" class="qty-btn minus" disabled>&minus;</button>
+                                    <input type="number" id="qty-juice" class="qty-input" value="1" min="1" max="100" readonly disabled>
+                                    <button type="button" class="qty-btn plus" disabled>&plus;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Sidebar Form & Order Summary -->
+            <aside id="order" class="sidebar-section">
+                <!-- Customer Details Form -->
+                <div class="form-container">
+                    <h3 class="box-title"><i class="fa-solid fa-address-card icon-decor"></i> Customer Details</h3>
+                    <form id="customerForm">
+                        <div class="form-group">
+                            <label for="cust-name">Name <span class="required">*</span></label>
+                            <input type="text" id="cust-name" placeholder="Enter your name" required>
+                            <span class="error-msg" id="name-error">Please enter your name.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-phone">Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="cust-phone" placeholder="Enter 10-digit number" required>
+                            <span class="error-msg" id="phone-error">Please enter a valid 10-digit mobile number.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="cust-address">Delivery Address <span class="required">*</span></label>
+                            <textarea id="cust-address" rows="3" placeholder="Enter your address" required></textarea>
+                            <span class="error-msg" id="address-error">Please enter your address.</span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="summary-container">
+                    <h3 class="box-title"><i class="fa-solid fa-basket-shopping icon-decor"></i> Order Summary</h3>
+                    <div id="summaryList" class="summary-items-list">
+                        <p class="empty-msg">No items selected.</p>
+                    </div>
+                    <hr class="summary-divider">
+                    <div class="total-row">
+                        <span>Grand Total:</span>
+                        <span id="grandTotalDisplay" class="total-price">₹0</span>
+                    </div>
+                    <button type="button" id="placeOrderBtn" class="order-btn">
+                        Place Order <i class="fa-solid fa-paper-plane" style="margin-left: 0.5rem;"></i>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Thank You Receipt Modal (Advanced Paper Slip Look) -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <div class="receipt-slip-wrap">
+                <div class="receipt-header">
+                    <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h2>Order Confirmed!</h2>
+                    <p>Bistro Fusion &bull; Receipt Details</p>
+                </div>
+                <div class="receipt-body">
+                    <pre id="receiptText"></pre>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="downloadReceiptBtn" class="download-btn">
+                        <i class="fa-solid fa-download"></i> Save Bill
+                    </button>
+                    <button type="button" id="closeModalBtn" class="close-btn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 FoodExpress Restaurant. All rights reserved.</p>
+    </footer>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
